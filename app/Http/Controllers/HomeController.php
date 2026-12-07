@@ -14,7 +14,7 @@ class HomeController extends Controller
             ? $service->riwayatBeranda((int) Auth::id())
             : ['jenis' => [], 'kustom' => []];
 
-        return view('home', [
+        return view('pages.home', [              // ← DIUBAH di sini
             'riwayatJenis'  => $riwayat['jenis'],
             'riwayatKustom' => $riwayat['kustom'],
         ]);
