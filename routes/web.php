@@ -40,7 +40,13 @@ Route::middleware('auth')->prefix('rekomendasi')->name('rekomendasi.')->group(fu
 Route::get('/hasil-rekomendasi', fn () => view('pages.result'));
 Route::get('/dashboard',         fn () => view('pages.dashboard'));
 
-// ===== ADMIN (DIPERTAHANKAN) =====
-Route::get('/admin/dashboard',   fn () => view('admin.dashboard'));
-Route::get('/admin/smartphone',  fn () => view('admin.smartphone'));
-Route::get('/admin/kriteria',    fn () => view('admin.kriteria'));
+// ===== ADMIN (DIPERBAIKI & DIAMANKAN) =====
+// Ditambahkan middleware 'auth' dan 'admin' agar tidak bisa diakses sembarangan
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard',  fn () => view('admin.dashboard'))->name('dashboard');
+    Route::get('/smartphone', fn () => view('admin.smartphone'))->name('smartphone');
+    Route::get('/kriteria',   fn () => view('admin.kriteria'))->name('kriteria');
+    
+    // Catatan: Anda bisa menambahkan route admin lainnya di sini (seperti /pengguna, /riwayat, dll)
+    // contoh: Route::get('/pengguna', fn () => view('admin.pengguna'))->name('pengguna');
+});

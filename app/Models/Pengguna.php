@@ -11,9 +11,7 @@ class Pengguna extends Authenticatable
 
     protected $table = 'pengguna';
     protected $primaryKey = 'id_pengguna';
-    
-    // Tabel Anda hanya memiliki created_at, tidak ada updated_at
-    const UPDATED_AT = null; 
+    public $timestamps = false;
 
     protected $fillable = [
         'nama',
@@ -26,15 +24,35 @@ class Pengguna extends Authenticatable
         'password_hash',
     ];
 
-    // 1. Untuk membaca password saat login
+    /**
+     * 1. Beri tahu Laravel bahwa password disimpan di kolom 'password_hash'
+     */
     public function getAuthPassword()
     {
         return $this->password_hash;
     }
 
-    // 2. TAMBAHKAN INI: Untuk memberi tahu Laravel nama kolom saat update (rehash)
+    /**
+     * 2. Beri tahu Laravel nama kolom yang benar saat melakukan auto-rehash password
+     */
     public function getAuthPasswordName()
     {
         return 'password_hash';
+    }
+
+    /**
+     * 3. Matikan fitur "Remember Me" karena kolom remember_token tidak ada di tabel database
+     */
+    public function getRememberTokenName()
+    {
+        return null; 
+    }
+
+    /**
+     * Helper untuk cek role
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
     }
 }

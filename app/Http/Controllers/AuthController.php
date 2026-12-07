@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+// AuthController.php
 use Illuminate\Http\Request;
 use App\Models\Pengguna;
 use Illuminate\Support\Facades\Auth;
@@ -13,28 +13,28 @@ class AuthController extends Controller
         return view('auth.login'); // Sesuaikan dengan lokasi file blade Anda
     }
 
-    public function login(Request $request) {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
-        ]);
+  public function login(Request $request)
+{
+    $credentials = $request->validate([
+        'email'    => ['required', 'email'],
+        'password' => ['required'],
+    ]);
 
-        // Coba login
-        if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
-            
-            // Redirect berdasarkan role (opsional)
-            if (Auth::user()->role === 'admin') {
-                return redirect()->intended('/admin/dashboard'); 
-            }
-            return redirect()->intended('/'); // Ke halaman home
+    if (Auth::attempt($credentials, $request->boolean('remember'))) {
+        $request->session()->regenerate();
+
+        // Redirect berdasarkan role
+        if (Auth::user()->role === 'admin') {
+            return redirect()->intended(route('admin.dashboard'));
         }
 
-        return back()->withErrors([
-            'email' => 'Email atau password yang Anda masukkan salah.',
-        ])->onlyInput('email');
+        return redirect()->intended('/');
     }
 
+    return back()->withErrors([
+        'email' => 'Email atau password yang Anda masukkan salah.',
+    ])->onlyInput('email');
+}
     public function showRegister() {
         return view('auth.register'); // Sesuaikan dengan lokasi file blade Anda
     }

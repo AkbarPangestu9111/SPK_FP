@@ -64,7 +64,7 @@ return [
    'providers' => [
     'users' => [
         'driver' => 'eloquent',
-        'model' => App\Models\Pengguna::class, // Ubah baris ini
+        'model'  => App\Models\Pengguna::class,   // ← ganti dari User::class
     ],
 ],
     /*
