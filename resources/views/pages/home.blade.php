@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Beranda - SPK Smartphone')
@@ -45,14 +46,6 @@
                         </a>
                     @endif
 
-                    {{-- TOMBOL LOGOUT (Menggunakan Form POST agar tidak error 405) --}}
-                    <form action="{{ route('logout') }}" method="POST" class="inline-block">
-                        @csrf
-                        <button type="submit"
-                                class="rounded-xl border border-red-200 bg-red-50 px-7 py-3.5 font-semibold text-red-600 transition hover:bg-red-100">
-                            Logout
-                        </button>
-                    </form>
                 @else
                     {{-- TAMPILAN JIKA BELUM LOGIN (GUEST) --}}
                     <a href="{{ route('login') }}"
@@ -159,6 +152,196 @@
 
     </div>
 </section>
+
+
+{{-- RIWAYAT REKOMENDASI PENGGUNA --}}
+@auth
+    @if(auth()->user()->role !== 'admin')
+
+        <section class="bg-slate-50 py-16">
+            <div class="mx-auto max-w-7xl px-6 lg:px-8">
+
+                {{-- Header --}}
+                <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                    <div>
+                        <span class="text-sm font-semibold text-blue-600">
+                            AKTIVITAS ANDA
+                        </span>
+
+                        <h2 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                            Riwayat Rekomendasi Saya
+                        </h2>
+
+                        <p class="mt-2 text-sm text-slate-500">
+                            Lihat kembali hasil rekomendasi smartphone yang pernah Anda buat.
+                        </p>
+                    </div>
+
+                    <a href="{{ route('rekomendasi.index') }}"
+                       class="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700">
+                        <span>+</span>
+                        Buat Rekomendasi Baru
+                    </a>
+                </div>
+
+                {{-- Daftar Riwayat --}}
+                <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+                    {{-- Riwayat 1 --}}
+                    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <div class="flex items-start justify-between">
+                            <div class="rounded-xl bg-blue-50 p-3 text-blue-600">
+                                <svg class="h-6 w-6" fill="none"
+                                     stroke="currentColor" stroke-width="1.8"
+                                     viewBox="0 0 24 24">
+                                    <rect x="6" y="2" width="12" height="20" rx="2"/>
+                                    <path d="M11 18h2"/>
+                                </svg>
+                            </div>
+
+                            <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
+                                Selesai
+                            </span>
+                        </div>
+
+                        <h3 class="mt-5 text-lg font-bold text-slate-900">
+                            Rekomendasi Smartphone
+                        </h3>
+
+                        <p class="mt-1 text-sm text-slate-500">
+                            5 Desember 2026
+                        </p>
+
+                        <div class="mt-5 space-y-3 border-t border-slate-100 pt-4">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-500">Profil Kebutuhan</span>
+                                <span class="font-medium text-slate-800">Gaming</span>
+                            </div>
+
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-500">Budget Maksimal</span>
+                                <span class="font-semibold text-slate-800">Rp5.000.000</span>
+                            </div>
+
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-500">Jumlah Rekomendasi</span>
+                                <span class="font-medium text-slate-800">5 Smartphone</span>
+                            </div>
+                        </div>
+
+                        <button type="button" disabled
+                                class="mt-6 w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-400">
+                            Lihat Hasil
+                        </button>
+                    </div>
+
+                    {{-- Riwayat 2 --}}
+                    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <div class="flex items-start justify-between">
+                            <div class="rounded-xl bg-purple-50 p-3 text-purple-600">
+                                <svg class="h-6 w-6" fill="none"
+                                     stroke="currentColor" stroke-width="1.8"
+                                     viewBox="0 0 24 24">
+                                    <rect x="6" y="2" width="12" height="20" rx="2"/>
+                                    <path d="M11 18h2"/>
+                                </svg>
+                            </div>
+
+                            <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
+                                Selesai
+                            </span>
+                        </div>
+
+                        <h3 class="mt-5 text-lg font-bold text-slate-900">
+                            Rekomendasi Smartphone
+                        </h3>
+
+                        <p class="mt-1 text-sm text-slate-500">
+                            2 Desember 2026
+                        </p>
+
+                        <div class="mt-5 space-y-3 border-t border-slate-100 pt-4">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-500">Profil Kebutuhan</span>
+                                <span class="font-medium text-slate-800">Fotografi</span>
+                            </div>
+
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-500">Budget Maksimal</span>
+                                <span class="font-semibold text-slate-800">Rp7.000.000</span>
+                            </div>
+
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-500">Jumlah Rekomendasi</span>
+                                <span class="font-medium text-slate-800">5 Smartphone</span>
+                            </div>
+                        </div>
+
+                        <button type="button" disabled
+                                class="mt-6 w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-400">
+                            Lihat Hasil
+                        </button>
+                    </div>
+
+                    {{-- Riwayat 3 --}}
+                    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <div class="flex items-start justify-between">
+                            <div class="rounded-xl bg-orange-50 p-3 text-orange-600">
+                                <svg class="h-6 w-6" fill="none"
+                                     stroke="currentColor" stroke-width="1.8"
+                                     viewBox="0 0 24 24">
+                                    <rect x="6" y="2" width="12" height="20" rx="2"/>
+                                    <path d="M11 18h2"/>
+                                </svg>
+                            </div>
+
+                            <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
+                                Selesai
+                            </span>
+                        </div>
+
+                        <h3 class="mt-5 text-lg font-bold text-slate-900">
+                            Rekomendasi Smartphone
+                        </h3>
+
+                        <p class="mt-1 text-sm text-slate-500">
+                            28 November 2026
+                        </p>
+
+                        <div class="mt-5 space-y-3 border-t border-slate-100 pt-4">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-500">Profil Kebutuhan</span>
+                                <span class="font-medium text-slate-800">Produktivitas</span>
+                            </div>
+
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-500">Budget Maksimal</span>
+                                <span class="font-semibold text-slate-800">Rp6.000.000</span>
+                            </div>
+
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-500">Jumlah Rekomendasi</span>
+                                <span class="font-medium text-slate-800">5 Smartphone</span>
+                            </div>
+                        </div>
+
+                        <button type="button" disabled
+                                class="mt-6 w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-400">
+                            Lihat Hasil
+                        </button>
+                    </div>
+
+                </div>
+
+                <p class="mt-4 text-xs text-slate-400">
+                    Data di atas merupakan contoh tampilan dan belum terhubung dengan database.
+                </p>
+
+            </div>
+        </section>
+
+    @endif
+@endauth
 
 
 <!-- FEATURES SECTION -->
@@ -309,12 +492,12 @@
         <div class="mt-14 text-center">
             @auth
                 <a href="{{ auth()->user()->role === 'admin' ? route('admin.dashboard') : route('rekomendasi.index') }}"
-                    class="inline-flex items-center rounded-xl bg-blue-600 px-8 py-4 font-semibold text-white transition hover:bg-blue-700">
+                   class="inline-flex items-center rounded-xl bg-blue-600 px-8 py-4 font-semibold text-white transition hover:bg-blue-700">
                     Coba Rekomendasi Sekarang →
                 </a>
             @else
                 <a href="{{ route('login') }}"
-                    class="inline-flex items-center rounded-xl bg-blue-600 px-8 py-4 font-semibold text-white transition hover:bg-blue-700">
+                   class="inline-flex items-center rounded-xl bg-blue-600 px-8 py-4 font-semibold text-white transition hover:bg-blue-700">
                     Coba Rekomendasi Sekarang →
                 </a>
             @endauth
