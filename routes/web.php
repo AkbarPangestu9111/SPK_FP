@@ -5,20 +5,10 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RekomendasiController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes — Versi Baru + Legacy Non-Auth
-|--------------------------------------------------------------------------
-| - Login/Register/Logout: TIDAK DIUBAH (sudah benar)
-| - /            : HomeController (baru)
-| - /rekomendasi : RekomendasiController (baru, wajib login)
-| - /dashboard, /hasil-rekomendasi, /admin/*: dipertahankan (legacy)
-*/
-
 // ===== BERANDA =====
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// ===== AUTENTIKASI (JANGAN DIUBAH) =====
+// ===== AUTENTIKASI =====
 Route::middleware('guest')->group(function () {
     Route::get('/login',    [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login',   [AuthController::class, 'login']);
@@ -36,17 +26,20 @@ Route::middleware('auth')->prefix('rekomendasi')->name('rekomendasi.')->group(fu
     Route::delete('/{id}',       [RekomendasiController::class, 'destroy'])->whereNumber('id')->name('hapus');
 });
 
-// ===== LEGACY NON-AUTH (DIPERTAHANKAN) =====
-Route::get('/hasil-rekomendasi', fn () => view('pages.result'));
-Route::get('/dashboard',         fn () => view('pages.dashboard'));
+// ===== ADMIN (Proteksi Langsung) =====
+Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', function () {
+        if (auth()->user()->role !== 'admin') { abort(403, 'Akses Ditolak'); }
+        return view('admin.dashboard');
+    })->name('dashboard');
 
-// ===== ADMIN (DIPERBAIKI & DIAMANKAN) =====
-// Ditambahkan middleware 'auth' dan 'admin' agar tidak bisa diakses sembarangan
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard',  fn () => view('admin.dashboard'))->name('dashboard');
-    Route::get('/smartphone', fn () => view('admin.smartphone'))->name('smartphone');
-    Route::get('/kriteria',   fn () => view('admin.kriteria'))->name('kriteria');
-    
-    // Catatan: Anda bisa menambahkan route admin lainnya di sini (seperti /pengguna, /riwayat, dll)
-    // contoh: Route::get('/pengguna', fn () => view('admin.pengguna'))->name('pengguna');
+    Route::get('/smartphone', function () {
+        if (auth()->user()->role !== 'admin') { abort(403, 'Akses Ditolak'); }
+        return view('admin.smartphone');
+    })->name('smartphone');
+
+    Route::get('/kriteria', function () {
+        if (auth()->user()->role !== 'admin') { abort(403, 'Akses Ditolak'); }
+        return view('admin.kriteria');
+    })->name('kriteria');
 });

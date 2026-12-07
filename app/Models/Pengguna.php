@@ -24,35 +24,21 @@ class Pengguna extends Authenticatable
         'password_hash',
     ];
 
-    /**
-     * 1. Beri tahu Laravel bahwa password disimpan di kolom 'password_hash'
-     */
+    // Beri tahu Laravel bahwa password ada di kolom 'password_hash'
     public function getAuthPassword()
     {
         return $this->password_hash;
     }
 
-    /**
-     * 2. Beri tahu Laravel nama kolom yang benar saat melakukan auto-rehash password
-     */
+    // Beri tahu Laravel nama kolom untuk auto-rehash
     public function getAuthPasswordName()
     {
         return 'password_hash';
     }
 
-    /**
-     * 3. Matikan fitur "Remember Me" karena kolom remember_token tidak ada di tabel database
-     */
+    // Matikan fitur remember_token karena tidak ada di database
     public function getRememberTokenName()
     {
         return null; 
-    }
-
-    /**
-     * Helper untuk cek role
-     */
-    public function isAdmin(): bool
-    {
-        return $this->role === 'admin';
     }
 }

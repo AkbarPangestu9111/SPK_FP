@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-// AuthController.php
+
 use Illuminate\Http\Request;
 use App\Models\Pengguna;
 use Illuminate\Support\Facades\Auth;
@@ -10,33 +10,31 @@ use Illuminate\Support\Facades\Hash;
 class AuthController extends Controller
 {
     public function showLogin() {
-        return view('auth.login'); // Sesuaikan dengan lokasi file blade Anda
+        return view('auth.login');
     }
 
-  public function login(Request $request)
-{
-    $credentials = $request->validate([
-        'email'    => ['required', 'email'],
-        'password' => ['required'],
-    ]);
+    public function login(Request $request) {
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required'],
+        ]);
 
-    if (Auth::attempt($credentials, $request->boolean('remember'))) {
-        $request->session()->regenerate();
-
-        // Redirect berdasarkan role
-        if (Auth::user()->role === 'admin') {
-            return redirect()->intended(route('admin.dashboard'));
+        if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+            
+            if (Auth::user()->role === 'admin') {
+                return redirect()->intended(route('admin.dashboard')); 
+            }
+            return redirect()->intended('/');
         }
 
-        return redirect()->intended('/');
+        return back()->withErrors([
+            'email' => 'Email atau password yang Anda masukkan salah.',
+        ])->onlyInput('email');
     }
 
-    return back()->withErrors([
-        'email' => 'Email atau password yang Anda masukkan salah.',
-    ])->onlyInput('email');
-}
     public function showRegister() {
-        return view('auth.register'); // Sesuaikan dengan lokasi file blade Anda
+        return view('auth.register');
     }
 
     public function register(Request $request) {
@@ -50,10 +48,9 @@ class AuthController extends Controller
             'nama' => $request->nama,
             'email' => $request->email,
             'password_hash' => Hash::make($request->password),
-            'role' => 'user', // Default role
+            'role' => 'user',
         ]);
 
-        // Langsung login setelah register
         $credentials = $request->only('email', 'password');
         Auth::attempt($credentials);
 

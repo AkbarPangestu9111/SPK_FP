@@ -61,12 +61,12 @@ return [
     |
     */
 
-   'providers' => [
-    'users' => [
-        'driver' => 'eloquent',
-        'model'  => App\Models\Pengguna::class,   // ← ganti dari User::class
+       'providers' => [
+        'users' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Pengguna::class, // <-- Ubah bagian ini
+        ],
     ],
-],
     /*
     |--------------------------------------------------------------------------
     | Resetting Passwords
