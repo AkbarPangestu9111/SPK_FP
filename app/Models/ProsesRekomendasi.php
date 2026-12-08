@@ -47,4 +47,15 @@ class ProsesRekomendasi extends Model
     {
         return $this->hasMany(HasilRekomendasi::class, 'id_proses', 'id_proses');
     }
+        // Relasi ke tabel pengguna
+    public function pengguna()
+    {
+        return $this->belongsTo(Pengguna::class, 'id_pengguna', 'id_pengguna');
+    }
+
+    // Relasi ke tabel jenis_hp (untuk tahu ini rekomendasi Gaming/Fotografi/dll)
+    public function jenisHp()
+    {
+        return $this->belongsTo(JenisHp::class, 'id_jenis_filter', 'id_jenis');
+    }
 }

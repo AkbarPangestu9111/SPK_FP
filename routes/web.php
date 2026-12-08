@@ -3,8 +3,9 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RekomendasiController;
+use App\Http\Controllers\AdminDashboardController;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\AdminSmartphoneController; // <-- TAMBAHKAN BARIS INI
 // ===== BERANDA =====
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -28,18 +29,52 @@ Route::middleware('auth')->prefix('rekomendasi')->name('rekomendasi.')->group(fu
 
 // ===== ADMIN (Proteksi Langsung) =====
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+    
+    // Dashboard
     Route::get('/dashboard', function () {
         if (auth()->user()->role !== 'admin') { abort(403, 'Akses Ditolak'); }
-        return view('admin.dashboard');
+        return app(AdminDashboardController::class)->index();
     })->name('dashboard');
-
-    Route::get('/smartphone', function () {
-        if (auth()->user()->role !== 'admin') { abort(403, 'Akses Ditolak'); }
-        return view('admin.smartphone');
-    })->name('smartphone');
-
+    
+    // Smartphone
+       // Manajemen Smartphone
+    Route::get('/smartphone', [AdminSmartphoneController::class, 'index'])->name('smartphone');
+    Route::post('/smartphone', [AdminSmartphoneController::class, 'store'])->name('smartphone.store');
+    Route::put('/smartphone/{id}', [AdminSmartphoneController::class, 'update'])->name('smartphone.update');
+    Route::delete('/smartphone/{id}', [AdminSmartphoneController::class, 'destroy'])->name('smartphone.destroy');
+    // Kriteria
     Route::get('/kriteria', function () {
         if (auth()->user()->role !== 'admin') { abort(403, 'Akses Ditolak'); }
         return view('admin.kriteria');
     })->name('kriteria');
+
+    // Manajemen Pengguna
+    Route::get('/pengguna', function () {
+        if (auth()->user()->role !== 'admin') { abort(403, 'Akses Ditolak'); }
+        return view('admin.pengguna');
+    })->name('pengguna');
+    
+    // Profil AHP
+    Route::get('/profil-ahp', function () {
+        if (auth()->user()->role !== 'admin') { abort(403, 'Akses Ditolak'); }
+        return view('admin.profil-ahp');
+    })->name('profil-ahp');
+
+    // Riwayat Rekomendasi (Diperbaiki sesuai nama file Anda)
+    Route::get('/riwayat', function () {
+        if (auth()->user()->role !== 'admin') { abort(403, 'Akses Ditolak'); }
+        return view('admin.riwayat-rekomendasi'); 
+    })->name('riwayat');
+
+    // Feedback Pengguna (Diperbaiki sesuai nama file Anda)
+    Route::get('/feedback', function () {
+        if (auth()->user()->role !== 'admin') { abort(403, 'Akses Ditolak'); }
+        return view('admin.feedback-pengguna'); 
+    })->name('feedback');
+
+    // Laporan
+    Route::get('/laporan', function () {
+        if (auth()->user()->role !== 'admin') { abort(403, 'Akses Ditolak'); }
+        return view('admin.laporan');
+    })->name('laporan');
 });

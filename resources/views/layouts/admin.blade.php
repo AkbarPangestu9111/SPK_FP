@@ -13,12 +13,9 @@
 
     {{-- SIDEBAR --}}
     <aside class="hidden w-64 shrink-0 border-r border-slate-200 bg-white lg:flex lg:flex-col">
-        {{-- Logo --}}
         <div class="flex h-20 items-center gap-3 border-b border-slate-200 px-6">
             <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m9-9H3" />
-                </svg>
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m9-9H3" /></svg>
             </div>
             <div>
                 <h1 class="text-base font-bold text-slate-800">SPK Smartphone</h1>
@@ -26,14 +23,9 @@
             </div>
         </div>
 
-        {{-- Menu Navigasi --}}
         <nav class="flex-1 space-y-1 px-4 py-6 overflow-y-auto">
-            
-            {{-- TOMBOL KEMBALI KE BERANDA --}}
             <a href="{{ url('/') }}" class="flex items-center gap-3 rounded-lg px-3 py-3 mb-5 text-sm font-semibold text-blue-700 bg-blue-50 border border-blue-200 transition hover:bg-blue-100">
-                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                </svg>
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
                 Kembali ke Beranda
             </a>
 
@@ -54,34 +46,42 @@
                 Manajemen Kriteria
             </a>
 
-            <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100">
+            {{-- LINK PROFIL AHP DIPERBAIKI --}}
+            <a href="{{ route('admin.profil-ahp') }}" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition {{ request()->routeIs('admin.profil-ahp') ? 'bg-blue-50 text-blue-700 font-semibold' : 'text-slate-600 hover:bg-slate-100' }}">
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 Profil & Bobot AHP
             </a>
 
-            <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100">
+            {{-- LINK RIWAYAT DIPERBAIKI --}}
+            <a href="{{ route('admin.riwayat') }}" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition {{ request()->routeIs('admin.riwayat') ? 'bg-blue-50 text-blue-700 font-semibold' : 'text-slate-600 hover:bg-slate-100' }}">
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 Riwayat Rekomendasi
             </a>
 
-            <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100">
+            {{-- LINK FEEDBACK DIPERBAIKI --}}
+            <a href="{{ route('admin.feedback') }}" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition {{ request()->routeIs('admin.feedback') ? 'bg-blue-50 text-blue-700 font-semibold' : 'text-slate-600 hover:bg-slate-100' }}">
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-9 8l3-3h10a3 3 0 003-3V6a3 3 0 00-3-3H4a3 3 0 00-3 3v14z" /></svg>
                 Feedback Pengguna
             </a>
 
-            <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100">
+            {{-- LINK PENGGUNA DIPERBAIKI --}}
+            <a href="{{ route('admin.pengguna') }}" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition {{ request()->routeIs('admin.pengguna') ? 'bg-blue-50 text-blue-700 font-semibold' : 'text-slate-600 hover:bg-slate-100' }}">
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.196-2.04M17 20H7m10 0v-2c0-.728-.195-1.411-.536-2M7 20H2v-2a3 3 0 015.196-2.04M7 20v-2c0-.728.195-1.411.536-2m0 0a5.002 5.002 0 019.928 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                 Manajemen Pengguna
             </a>
+            
+            {{-- LINK LAPORAN DIPERBAIKI --}}
+            <a href="{{ route('admin.laporan') }}" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition {{ request()->routeIs('admin.laporan') ? 'bg-blue-50 text-blue-700 font-semibold' : 'text-slate-600 hover:bg-slate-100' }}">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z" /></svg>
+                Laporan
+            </a>
         </nav>
 
-        {{-- LOGOUT (Form POST) --}}
         <div class="border-t border-slate-200 p-4">
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
                 <button type="submit" class="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-red-600 transition hover:bg-red-50 text-left">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
-                    Logout
+                    <span>&gt;]</span> Logout
                 </button>
             </form>
         </div>
@@ -93,7 +93,7 @@
         <header class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-8 shrink-0">
             <div>
                 <h2 class="text-xl font-bold text-slate-800">@yield('header_title', 'Dashboard')</h2>
-                <p class="text-sm text-slate-500">@yield('header_subtitle', 'Ringkasan aktivitas sistem SPK Smartphone')</p>
+                <p class="text-sm text-slate-500">@yield('header_subtitle', 'Ringkasan aktivitas sistem')</p>
             </div>
 
             <div class="flex items-center gap-3">
@@ -107,7 +107,7 @@
             </div>
         </header>
 
-        {{-- KONTEN DINAMIS --}}
+        {{-- ISI HALAMAN --}}
         <div class="p-8 flex-1 overflow-y-auto">
             @yield('content')
         </div>

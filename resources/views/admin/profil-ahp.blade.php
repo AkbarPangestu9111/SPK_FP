@@ -1,324 +1,183 @@
-
 @extends('layouts.admin')
 
 @section('title', 'Profil & Bobot AHP')
+@section('header_title', 'Profil & Bobot AHP')
+@section('header_subtitle', 'Pengelolaan profil kebutuhan dan bobot kriteria')
 
 @section('content')
-<div class="min-h-screen bg-slate-50">
-    <div class="flex min-h-screen">
 
-        {{-- SIDEBAR --}}
-        <aside class="hidden w-64 shrink-0 border-r border-slate-200 bg-white lg:flex lg:flex-col">
+    {{-- PAGE HEADER --}}
+    <div class="mb-7">
+        <h1 class="text-2xl font-bold tracking-tight text-slate-800">
+            Profil Kebutuhan & Bobot AHP
+        </h1>
+        <p class="mt-1 text-sm text-slate-500">
+            Kelola profil kebutuhan pengguna dan konfigurasi bobot kriteria pada sistem rekomendasi.
+        </p>
+    </div>
 
-            {{-- Logo --}}
-            <div class="flex h-20 items-center gap-3 border-b border-slate-200 px-6">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
-                    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2"
-                        viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M12 3v18m9-9H3" />
-                    </svg>
-                </div>
+    {{-- STATISTICS --}}
+    <div class="mb-7 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+
+        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between">
                 <div>
-                    <h1 class="text-base font-bold text-slate-800">SPK Smartphone</h1>
-                    <p class="text-xs text-slate-500">Admin Panel</p>
+                    <p class="text-sm font-medium text-slate-500">Total Profil</p>
+                    <h3 id="totalProfiles" class="mt-2 text-2xl font-bold text-slate-800">4</h3>
                 </div>
-            </div>
-
-            {{-- Menu --}}
-            <nav class="flex-1 space-y-1 px-4 py-6">
-
-                <p class="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                    Menu Utama
-                </p>
-
-                <a href="/admin/dashboard"
-                    class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"
-                        viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M3 13h8V3H3v10zm10 8h8V11h-8v10zM3 21h8v-6H3v6zm10-12h8V3h-8v6z" />
-                    </svg>
-                    Dashboard
-                </a>
-
-                <a href="/admin/smartphone"
-                    class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"
-                        viewBox="0 0 24 24">
-                        <rect x="6" y="2" width="12" height="20" rx="2" />
-                        <path stroke-linecap="round" d="M11 18h2" />
-                    </svg>
-                    Manajemen Smartphone
-                </a>
-
-                <a href="/admin/kriteria"
-                    class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"
-                        viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 8h6m-6 4h6" />
-                    </svg>
-                    Manajemen Kriteria
-                </a>
-
-                {{-- Profil & Bobot AHP --}}
-<a href="/admin/profil-ahp"
-    class="flex items-center gap-3 rounded-lg bg-blue-50 px-3 py-3 text-sm font-medium text-blue-700">
-
-    <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor"
-        stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round"
-            d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-5 2v4"/>
-    </svg>
-
-    <span>Profil & Bobot AHP</span>
-</a>
-                </a>
-
-                <a href="/admin/riwayat"
-                    class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"
-                        viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    Riwayat Rekomendasi
-                </a>
-
-                <a href="/admin/feedback"
-                    class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"
-                        viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M7 8h10M7 12h6m-9 8l3-3h10a3 3 0 003-3V6a3 3 0 00-3-3H4a3 3 0 00-3 3v14z" />
-                    </svg>
-                    Feedback Pengguna
-                </a>
-
-                <a href="/admin/pengguna"
-                    class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"
                         viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M17 20h5v-2a3 3 0 00-5.196-2.04M17 20H7m10 0v-2c0-.728-.195-1.411-.536-2M7 20H2v-2a3 3 0 015.196-2.04M7 20v-2c0-.728.195-1.411.536-2m0 0a5.002 5.002 0 019.928 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
-                    Manajemen Pengguna
-                </a>
-
-            </nav>
-
-            {{-- Logout --}}
-            <div class="border-t border-slate-200 p-4">
-                <a href="/logout"
-                    class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-red-600 transition hover:bg-red-50">
-                    <span>&gt;]</span>
-                    Logout
-                </a>
+                </div>
             </div>
-        </aside>
+            <p class="mt-3 text-xs text-slate-400">Profil kebutuhan rekomendasi</p>
+        </div>
 
-        {{-- MAIN CONTENT --}}
-        <main class="min-w-0 flex-1">
-
-            {{-- TOPBAR --}}
-            <header class="flex h-20 items-center justify-between border-b border-slate-200 bg-white px-5 sm:px-8">
+        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between">
                 <div>
-                    <h2 class="text-lg font-bold text-slate-800">Profil & Bobot AHP</h2>
-                    <p class="text-xs text-slate-500">Pengelolaan profil kebutuhan dan bobot kriteria</p>
+                    <p class="text-sm font-medium text-slate-500">Total Kriteria</p>
+                    <h3 class="mt-2 text-2xl font-bold text-slate-800">6</h3>
                 </div>
-
-                <div class="flex items-center gap-3">
-                    <div class="hidden text-right sm:block">
-                        <p class="text-sm font-semibold text-slate-800">Administrator</p>
-                        <p class="text-xs text-slate-500">Admin</p>
-                    </div>
-                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700">
-                        A
-                    </div>
-                </div>
-            </header>
-
-            {{-- PAGE CONTENT --}}
-            <div class="p-5 sm:p-8">
-
-                {{-- PAGE HEADER --}}
-                <div class="mb-7">
-                    <h1 class="text-2xl font-bold tracking-tight text-slate-800">
-                        Profil Kebutuhan & Bobot AHP
-                    </h1>
-                    <p class="mt-1 text-sm text-slate-500">
-                        Kelola profil kebutuhan pengguna dan konfigurasi bobot kriteria pada sistem rekomendasi.
-                    </p>
-                </div>
-
-                {{-- STATISTICS --}}
-                <div class="mb-7 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-
-                    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <p class="text-sm font-medium text-slate-500">Total Profil</p>
-                                <h3 id="totalProfiles" class="mt-2 text-2xl font-bold text-slate-800">4</h3>
-                            </div>
-                            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M17 20h5v-2a3 3 0 00-5.196-2.04M17 20H7m10 0v-2c0-.728-.195-1.411-.536-2M7 20H2v-2a3 3 0 015.196-2.04M7 20v-2c0-.728.195-1.411.536-2m0 0a5.002 5.002 0 019.928 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                                </svg>
-                            </div>
-                        </div>
-                        <p class="mt-3 text-xs text-slate-400">Profil kebutuhan rekomendasi</p>
-                    </div>
-
-                    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <p class="text-sm font-medium text-slate-500">Total Kriteria</p>
-                                <h3 class="mt-2 text-2xl font-bold text-slate-800">6</h3>
-                            </div>
-                            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
-                                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 8h6m-6 4h6" />
-                                </svg>
-                            </div>
-                        </div>
-                        <p class="mt-3 text-xs text-slate-400">Kriteria utama sistem SPK</p>
-                    </div>
-
-                    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <p class="text-sm font-medium text-slate-500">Metode Pembobotan</p>
-                                <h3 class="mt-2 text-2xl font-bold text-slate-800">AHP</h3>
-                            </div>
-                            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-                                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M9 12l2 2 4-4m5 2a8 8 0 11-16 0 8 8 0 0116 0z" />
-                                </svg>
-                            </div>
-                        </div>
-                        <p class="mt-3 text-xs text-slate-400">Analytic Hierarchy Process</p>
-                    </div>
-
-                </div>
-
-                {{-- INFORMATION --}}
-                <div class="mb-6 flex gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
-                    <svg class="mt-0.5 h-5 w-5 shrink-0 text-blue-600" fill="none"
-                        stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="10" />
-                        <path stroke-linecap="round" d="M12 11v5m0-8h.01" />
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 8h6m-6 4h6" />
                     </svg>
-                    <div>
-                        <p class="text-sm font-semibold text-blue-800">Informasi Pembobotan AHP</p>
-                        <p class="mt-1 text-sm leading-relaxed text-blue-700">
-                            Setiap profil kebutuhan memiliki bobot kriteria yang berbeda.
-                            Bobot diperoleh dari perbandingan berpasangan antar kriteria
-                            dan perlu memenuhi nilai Consistency Ratio (CR) maksimal 0,10.
-                        </p>
-                    </div>
                 </div>
-
-                {{-- PROFILE CARDS --}}
-                <div class="mb-7">
-                    <div class="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-800">Profil Kebutuhan</h2>
-                            <p class="mt-1 text-sm text-slate-500">Pilih profil untuk melihat konfigurasi bobot kriteria.</p>
-                        </div>
-                        <button onclick="openAddProfileModal()"
-                            class="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700">
-                            <span class="text-lg leading-none">+</span> Tambah Profil Kebutuhan
-                        </button>
-                    </div>
-                    <div id="profileCards" class="grid grid-cols-1 gap-5 xl:grid-cols-2"></div>
-                </div>
-
-                {{-- CRITERIA WEIGHT OVERVIEW --}}
-                <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-
-                    <div class="border-b border-slate-200 p-5">
-                        <h2 class="font-bold text-slate-800">Kriteria Pembobotan</h2>
-                        <p class="mt-1 text-sm text-slate-500">
-                            Kriteria yang digunakan pada seluruh profil kebutuhan.
-                        </p>
-                    </div>
-
-                    <div class="overflow-x-auto">
-                        <table class="w-full min-w-[700px] text-left text-sm">
-                            <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
-                                <tr>
-                                    <th class="px-6 py-4 font-semibold">Kode</th>
-                                    <th class="px-6 py-4 font-semibold">Kriteria</th>
-                                    <th class="px-6 py-4 font-semibold">Atribut</th>
-                                    <th class="px-6 py-4 font-semibold">Satuan</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100">
-                                <tr>
-                                    <td class="px-6 py-4 font-semibold text-slate-700">C1</td>
-                                    <td class="px-6 py-4 font-medium text-slate-800">RAM</td>
-                                    <td class="px-6 py-4">
-                                        <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Benefit</span>
-                                    </td>
-                                    <td class="px-6 py-4 text-slate-500">GB</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-6 py-4 font-semibold text-slate-700">C2</td>
-                                    <td class="px-6 py-4 font-medium text-slate-800">Harga</td>
-                                    <td class="px-6 py-4">
-                                        <span class="rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-700">Cost</span>
-                                    </td>
-                                    <td class="px-6 py-4 text-slate-500">Rupiah</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-6 py-4 font-semibold text-slate-700">C3</td>
-                                    <td class="px-6 py-4 font-medium text-slate-800">Baterai</td>
-                                    <td class="px-6 py-4">
-                                        <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Benefit</span>
-                                    </td>
-                                    <td class="px-6 py-4 text-slate-500">mAh</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-6 py-4 font-semibold text-slate-700">C4</td>
-                                    <td class="px-6 py-4 font-medium text-slate-800">Kamera</td>
-                                    <td class="px-6 py-4">
-                                        <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Benefit</span>
-                                    </td>
-                                    <td class="px-6 py-4 text-slate-500">Skor 0–100</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-6 py-4 font-semibold text-slate-700">C5</td>
-                                    <td class="px-6 py-4 font-medium text-slate-800">Penyimpanan</td>
-                                    <td class="px-6 py-4">
-                                        <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Benefit</span>
-                                    </td>
-                                    <td class="px-6 py-4 text-slate-500">GB</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-6 py-4 font-semibold text-slate-700">C6</td>
-                                    <td class="px-6 py-4 font-medium text-slate-800">Prosesor</td>
-                                    <td class="px-6 py-4">
-                                        <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Benefit</span>
-                                    </td>
-                                    <td class="px-6 py-4 text-slate-500">Geekbench 6 Multi-Core</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                </div>
-
             </div>
-        </main>
+            <p class="mt-3 text-xs text-slate-400">Kriteria utama sistem SPK</p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-slate-500">Metode Pembobotan</p>
+                    <h3 class="mt-2 text-2xl font-bold text-slate-800">AHP</h3>
+                </div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 12l2 2 4-4m5 2a8 8 0 11-16 0 8 8 0 0116 0z" />
+                    </svg>
+                </div>
+            </div>
+            <p class="mt-3 text-xs text-slate-400">Analytic Hierarchy Process</p>
+        </div>
+
     </div>
-</div>
+
+    {{-- INFORMATION --}}
+    <div class="mb-6 flex gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
+        <svg class="mt-0.5 h-5 w-5 shrink-0 text-blue-600" fill="none"
+            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <path stroke-linecap="round" d="M12 11v5m0-8h.01" />
+        </svg>
+        <div>
+            <p class="text-sm font-semibold text-blue-800">Informasi Pembobotan AHP</p>
+            <p class="mt-1 text-sm leading-relaxed text-blue-700">
+                Setiap profil kebutuhan memiliki bobot kriteria yang berbeda.
+                Bobot diperoleh dari perbandingan berpasangan antar kriteria
+                dan perlu memenuhi nilai Consistency Ratio (CR) maksimal 0,10.
+            </p>
+        </div>
+    </div>
+
+    {{-- PROFILE CARDS --}}
+    <div class="mb-7">
+        <div class="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div>
+                <h2 class="text-lg font-bold text-slate-800">Profil Kebutuhan</h2>
+                <p class="mt-1 text-sm text-slate-500">Pilih profil untuk melihat konfigurasi bobot kriteria.</p>
+            </div>
+            <button onclick="openAddProfileModal()"
+                class="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700">
+                <span class="text-lg leading-none">+</span> Tambah Profil Kebutuhan
+            </button>
+        </div>
+        <div id="profileCards" class="grid grid-cols-1 gap-5 xl:grid-cols-2"></div>
+    </div>
+
+    {{-- CRITERIA WEIGHT OVERVIEW --}}
+    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+
+        <div class="border-b border-slate-200 p-5">
+            <h2 class="font-bold text-slate-800">Kriteria Pembobotan</h2>
+            <p class="mt-1 text-sm text-slate-500">
+                Kriteria yang digunakan pada seluruh profil kebutuhan.
+            </p>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[700px] text-left text-sm">
+                <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+                    <tr>
+                        <th class="px-6 py-4 font-semibold">Kode</th>
+                        <th class="px-6 py-4 font-semibold">Kriteria</th>
+                        <th class="px-6 py-4 font-semibold">Atribut</th>
+                        <th class="px-6 py-4 font-semibold">Satuan</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr>
+                        <td class="px-6 py-4 font-semibold text-slate-700">C1</td>
+                        <td class="px-6 py-4 font-medium text-slate-800">RAM</td>
+                        <td class="px-6 py-4">
+                            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Benefit</span>
+                        </td>
+                        <td class="px-6 py-4 text-slate-500">GB</td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 font-semibold text-slate-700">C2</td>
+                        <td class="px-6 py-4 font-medium text-slate-800">Harga</td>
+                        <td class="px-6 py-4">
+                            <span class="rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-700">Cost</span>
+                        </td>
+                        <td class="px-6 py-4 text-slate-500">Rupiah</td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 font-semibold text-slate-700">C3</td>
+                        <td class="px-6 py-4 font-medium text-slate-800">Baterai</td>
+                        <td class="px-6 py-4">
+                            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Benefit</span>
+                        </td>
+                        <td class="px-6 py-4 text-slate-500">mAh</td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 font-semibold text-slate-700">C4</td>
+                        <td class="px-6 py-4 font-medium text-slate-800">Kamera</td>
+                        <td class="px-6 py-4">
+                            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Benefit</span>
+                        </td>
+                        <td class="px-6 py-4 text-slate-500">Skor 0–100</td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 font-semibold text-slate-700">C5</td>
+                        <td class="px-6 py-4 font-medium text-slate-800">Penyimpanan</td>
+                        <td class="px-6 py-4">
+                            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Benefit</span>
+                        </td>
+                        <td class="px-6 py-4 text-slate-500">GB</td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 font-semibold text-slate-700">C6</td>
+                        <td class="px-6 py-4 font-medium text-slate-800">Prosesor</td>
+                        <td class="px-6 py-4">
+                            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Benefit</span>
+                        </td>
+                        <td class="px-6 py-4 text-slate-500">Geekbench 6 Multi-Core</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
 
 {{-- MODAL TAMBAH PROFIL --}}
 <div id="addProfileModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
@@ -459,6 +318,9 @@
     </div>
 </div>
 
+@endsection
+
+@push('scripts')
 <script>
     const criteria = [
         { code: 'C1', name: 'RAM' },
@@ -469,7 +331,6 @@
         { code: 'C6', name: 'Prosesor' }
     ];
 
-    // Profil bawaan. Profil yang ditambahkan bersifat sementara (frontend).
     let profiles = [
         { name: 'Gaming', description: 'Prioritas pada performa prosesor, RAM, baterai dan kemampuan smartphone untuk menjalankan aplikasi permainan.', color: 'blue' },
         { name: 'Fotografi', description: 'Prioritas pada kualitas kamera, kemampuan pemrosesan gambar, penyimpanan dan aspek pendukung fotografi.', color: 'violet' },
@@ -692,6 +553,7 @@
         alert('Simulasi penyimpanan profil ' + selectedProfile + ' berhasil. Penyimpanan ini masih frontend dan belum masuk database.');
     }
 
+    // Jalankan saat halaman dimuat
     renderProfileCards();
 </script>
-@endsection
+@endpush
