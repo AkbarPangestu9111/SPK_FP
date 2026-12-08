@@ -24,7 +24,7 @@
             <div class="flex justify-between items-start">
                 <div>
                     <p class="text-sm text-slate-500 font-medium">Total Smartphone</p>
-                    <h3 class="text-3xl font-bold text-slate-800 mt-3">30</h3>
+                    <h3 class="text-3xl font-bold text-slate-800 mt-3">{{ $totalSmartphone }}</h3>
                     <p class="text-xs text-slate-400 mt-2">Data alternatif tersedia</p>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl">▣</div>
@@ -37,7 +37,7 @@
             <div class="flex justify-between items-start">
                 <div>
                     <p class="text-sm text-slate-500 font-medium">Total Pengguna</p>
-                    <h3 class="text-3xl font-bold text-slate-800 mt-3">125</h3>
+                    <h3 class="text-3xl font-bold text-slate-800 mt-3">{{ $totalPengguna }}</h3>
                     <p class="text-xs text-slate-400 mt-2">Pengguna terdaftar</p>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center text-2xl">♙</div>
@@ -50,7 +50,7 @@
             <div class="flex justify-between items-start">
                 <div>
                     <p class="text-sm text-slate-500 font-medium">Total Rekomendasi</p>
-                    <h3 class="text-3xl font-bold text-slate-800 mt-3">248</h3>
+                    <h3 class="text-3xl font-bold text-slate-800 mt-3">{{ $totalRekomendasi }}</h3>
                     <p class="text-xs text-slate-400 mt-2">Rekomendasi diproses</p>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl">◷</div>
@@ -63,7 +63,7 @@
             <div class="flex justify-between items-start">
                 <div>
                     <p class="text-sm text-slate-500 font-medium">Total Kriteria</p>
-                    <h3 class="text-3xl font-bold text-slate-800 mt-3">6</h3>
+                    <h3 class="text-3xl font-bold text-slate-800 mt-3">{{ $totalKriteria }}</h3>
                     <p class="text-xs text-slate-400 mt-2">Kriteria utama sistem</p>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl">◈</div>
@@ -76,7 +76,7 @@
             <div class="flex justify-between items-start">
                 <div>
                     <p class="text-sm text-slate-500 font-medium">Feedback Positif</p>
-                    <h3 class="text-3xl font-bold text-slate-800 mt-3">85</h3>
+                    <h3 class="text-3xl font-bold text-slate-800 mt-3">{{ $feedbackPositif }}</h3>
                     <p class="text-xs text-emerald-600 mt-2">Hasil rekomendasi membantu</p>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl">✓</div>
@@ -89,7 +89,7 @@
             <div class="flex justify-between items-start">
                 <div>
                     <p class="text-sm text-slate-500 font-medium">Feedback Negatif</p>
-                    <h3 class="text-3xl font-bold text-slate-800 mt-3">12</h3>
+                    <h3 class="text-3xl font-bold text-slate-800 mt-3">{{ $feedbackNegatif }}</h3>
                     <p class="text-xs text-red-600 mt-2">Hasil rekomendasi tidak membantu</p>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-2xl">!</div>
@@ -122,25 +122,33 @@
                             <th class="px-6 py-4 font-semibold">Status</th>
                         </tr>
                     </thead>
+
                     <tbody class="divide-y divide-slate-100">
-                        <tr>
-                            <td class="px-6 py-4 font-medium text-slate-700">Andi</td>
-                            <td class="px-6 py-4 text-slate-600">Gaming</td>
-                            <td class="px-6 py-4 text-slate-500">14 Nov 2026</td>
-                            <td class="px-6 py-4"><span class="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-xs font-semibold">Selesai</span></td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 font-medium text-slate-700">Budi</td>
-                            <td class="px-6 py-4 text-slate-600">Fotografi</td>
-                            <td class="px-6 py-4 text-slate-500">13 Nov 2026</td>
-                            <td class="px-6 py-4"><span class="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-xs font-semibold">Selesai</span></td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 font-medium text-slate-700">Citra</td>
-                            <td class="px-6 py-4 text-slate-600">Baterai Awet</td>
-                            <td class="px-6 py-4 text-slate-500">12 Nov 2026</td>
-                            <td class="px-6 py-4"><span class="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-xs font-semibold">Selesai</span></td>
-                        </tr>
+                        {{-- LOOPING DATA ASLI DARI DATABASE --}}
+                        @forelse($latestRekomendasi as $rek)
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-slate-700">
+                                    {{ $rek->pengguna->nama ?? 'Pengguna Dihapus' }}
+                                </td>
+                                <td class="px-6 py-4 text-slate-600">
+                                    {{ $rek->jenisHp->nama_jenis ?? 'Kustom' }}
+                                </td>
+                                <td class="px-6 py-4 text-slate-500">
+                                    {{ \Carbon\Carbon::parse($rek->tanggal)->translatedFormat('d M Y') }}
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-xs font-semibold">
+                                        Selesai
+                                    </span>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4" class="px-6 py-8 text-center text-slate-500">
+                                    Belum ada aktivitas rekomendasi.
+                                </td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>
@@ -159,7 +167,7 @@
             <div class="mt-8 flex justify-center">
                 <div class="w-40 h-40 rounded-full flex items-center justify-center" style="background: conic-gradient(#10b981 0% 87.6%, #ef4444 87.6% 100%);">
                     <div class="w-28 h-28 rounded-full bg-white flex flex-col items-center justify-center">
-                        <span class="text-2xl font-bold text-slate-800">97</span>
+                        <span class="text-2xl font-bold text-slate-800">{{ $totalFeedback }}</span>
                         <span class="text-xs text-slate-500">Total feedback</span>
                     </div>
                 </div>
@@ -171,14 +179,14 @@
                         <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
                         <span class="text-sm text-slate-600">Positif</span>
                     </div>
-                    <span class="text-sm font-semibold text-slate-800">85 (87,6%)</span>
+                    <span class="text-sm font-semibold text-slate-800">{{ $feedbackPositif }} (87,6%)</span>
                 </div>
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2">
                         <span class="w-3 h-3 rounded-full bg-red-500"></span>
                         <span class="text-sm text-slate-600">Negatif</span>
                     </div>
-                    <span class="text-sm font-semibold text-slate-800">12 (12,4%)</span>
+                    <span class="text-sm font-semibold text-slate-800">{{ $feedbackNegatif }} (12,4%)</span>
                 </div>
             </div>
 
@@ -221,6 +229,8 @@
         </div>
     </section>
 
-    <p class="text-xs text-slate-400 text-center mt-8">SPK Smartphone Recommendation System &copy; 2026</p>
+    <p class="text-xs text-slate-400 text-center mt-8">
+        SPK Smartphone Recommendation System &copy; 2026
+    </p>
 
 @endsection
