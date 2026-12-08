@@ -16,6 +16,7 @@
         <div class="flex h-20 items-center gap-3 border-b border-slate-200 px-6">
             <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
                 <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m9-9H3" /></svg>
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m9-9H3" /></svg>
             </div>
             <div>
                 <h1 class="text-base font-bold text-slate-800">SPK Smartphone</h1>
@@ -25,6 +26,7 @@
 
         <nav class="flex-1 space-y-1 px-4 py-6 overflow-y-auto">
             <a href="{{ url('/') }}" class="flex items-center gap-3 rounded-lg px-3 py-3 mb-5 text-sm font-semibold text-blue-700 bg-blue-50 border border-blue-200 transition hover:bg-blue-100">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
                 Kembali ke Beranda
             </a>
@@ -46,6 +48,8 @@
                 Manajemen Kriteria
             </a>
 
+            {{-- LINK PROFIL AHP DIPERBAIKI --}}
+            <a href="{{ route('admin.profil-ahp') }}" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition {{ request()->routeIs('admin.profil-ahp') ? 'bg-blue-50 text-blue-700 font-semibold' : 'text-slate-600 hover:bg-slate-100' }}">
             {{-- LINK PROFIL AHP DIPERBAIKI --}}
             <a href="{{ route('admin.profil-ahp') }}" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition {{ request()->routeIs('admin.profil-ahp') ? 'bg-blue-50 text-blue-700 font-semibold' : 'text-slate-600 hover:bg-slate-100' }}">
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
@@ -82,6 +86,7 @@
                 @csrf
                 <button type="submit" class="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-red-600 transition hover:bg-red-50 text-left">
                     <span>&gt;]</span> Logout
+                    <span>&gt;]</span> Logout
                 </button>
             </form>
         </div>
@@ -93,6 +98,7 @@
         <header class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-8 shrink-0">
             <div>
                 <h2 class="text-xl font-bold text-slate-800">@yield('header_title', 'Dashboard')</h2>
+                <p class="text-sm text-slate-500">@yield('header_subtitle', 'Ringkasan aktivitas sistem')</p>
                 <p class="text-sm text-slate-500">@yield('header_subtitle', 'Ringkasan aktivitas sistem')</p>
             </div>
 
@@ -107,6 +113,7 @@
             </div>
         </header>
 
+        {{-- ISI HALAMAN --}}
         {{-- ISI HALAMAN --}}
         <div class="p-8 flex-1 overflow-y-auto">
             @yield('content')
